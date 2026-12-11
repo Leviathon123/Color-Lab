@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COLOR LAB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 35px 20px;
+  font-family: Arial, sans-serif;
+  background: #111318;
+  color: white;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 48px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #999;
+}
+
+.preview {
+  height: 220px;
+  border-radius: 15px;
+  margin: 25px 0;
+  background: rgb(255,0,0);
+  transition: background 0.1s;
+}
+
+.panel {
+  background: #20232b;
+  padding: 22px;
+  border-radius: 12px;
+  margin: 18px 0;
+}
+
+.slider {
+  margin: 20px 0;
+}
+
+.slider label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+input[type=range] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.red { accent-color: #ff4444; }
+.green { accent-color: #44dd77; }
+.blue { accent-color: #4488ff; }
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  background: #383d49;
+  color: white;
+}
+
+button:hover {
+  background: #555d6c;
+}
+
+.hex {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+h2 {
+  margin-top: 35px;
+}
+
+p {
+  line-height: 1.7;
+  color: #c4c6cc;
+}
+
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>COLOR LAB.</h1>
+<div class="subtitle">An interactive introduction to digital color.</div>
+
+<div class="preview" id="preview"></div>
+
+<div class="panel">
+
+<h2>COLOR MIXER</h2>
+
+<div class="slider">
+<label>RED <span id="rv">255</span></label>
+<input class="red" type="range" id="red" min="0" max="255" value="255">
+</div>
+
+<div class="slider">
+<label>GREEN <span id="gv">0</span></label>
+<input class="green" type="range" id="green" min="0" max="255" value="0">
+</div>
+
+<div class="slider">
+<label>BLUE <span id="bv">0</span></label>
+<input class="blue" type="range" id="blue" min="0" max="255" value="0">
+</div>
+
+<p>RGB: <strong id="rgb">255, 0, 0</strong></p>
+<p>HEX: <span class="hex" id="hex">#FF0000</span></p>
+
+<button onclick="preset(255,0,0)">Red</button>
+<button onclick="preset(0,255,0)">Green</button>
+<button onclick="preset(0,0,255)">Blue</button>
+<button onclick="preset(255,255,0)">Yellow</button>
+<button onclick="preset(255,255,255)">White</button>
+<button onclick="preset(0,0,0)">Black</button>
+<button onclick="preset(255,0,255)">Magenta</button>
+
+</div>
+
+<h2>HOW DOES RGB WORK?</h2>
+
+<div class="panel">
+<p>
+RGB stands for Red, Green, and Blue. These are the three
+colors of light used by most digital screens.
+</p>
+
+<p>
+Every color on your screen is created by combining different
+amounts of red, green, and blue light.
+</p>
+
+<p>
+Each color channel has a value between 0 and 255.
+Zero means no light, while 255 means maximum intensity.
+</p>
+</div>
+
+<h2>EXPERIMENT</h2>
+
+<div class="panel">
+<p><strong>What happens when you mix colors?</strong></p>
+
+<p>
+Red + Green = Yellow<br>
+Red + Blue = Magenta<br>
+Green + Blue = Cyan<br>
+Red + Green + Blue = White
+</p>
+
+<p>
+When all three values are zero, you get black.
+This is called additive color mixing.
+</p>
+</div>
+
+<p style="text-align:center;color:#666">
+COLOR LAB. — LEARN BY EXPERIMENTING.
+</p>
+
+</main>
+
+<script>
+const red = document.getElementById("red");
+const green = document.getElementById("green");
+const blue = document.getElementById("blue");
+
+function update() {
+  let r = Number(red.value);
+  let g = Number(green.value);
+  let b = Number(blue.value);
+
+  let color = `rgb(${r}, ${g}, ${b})`;
+
+  document.getElementById("preview").style.background = color;
+
+  document.getElementById("rv").textContent = r;
+  document.getElementById("gv").textContent = g;
+  document.getElementById("bv").textContent = b;
+
+  document.getElementById("rgb").textContent =
+    `${r}, ${g}, ${b}`;
+
+  document.getElementById("hex").textContent =
+    "#" + [r,g,b].map(x =>
+      x.toString(16).padStart(2,"0")
+    ).join("").toUpperCase();
+}
+
+function preset(r,g,b) {
+  red.value = r;
+  green.value = g;
+  blue.value = b;
+  update();
+}
+
+red.addEventListener("input", update);
+green.addEventListener("input", update);
+blue.addEventListener("input", update);
+
+update();
+</script>
+
+</body>
+</html>
