@@ -1,61 +1,125 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COLOR LAB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Lab!</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 35px 20px;
-  font-family: Arial, sans-serif;
-  background: #111318;
-  color: white;
+  background: #fff7df;
+  color: #333;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+header {
+  background: #ffdc70;
+  border-bottom: 4px solid #333;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 52px;
+  margin: 5px;
+  color: #333;
+  transform: rotate(-2deg);
+}
+
+header p {
+  font-size: 17px;
+}
+
+nav {
+  background: #f6c9d4;
+  border-bottom: 3px solid #333;
+  padding: 12px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+nav button {
+  background: #fff;
+  border: 2px solid #333;
+  border-radius: 5px;
+  padding: 9px 12px;
+  margin: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+nav button.active {
+  background: #a9d9f5;
+  transform: rotate(-2deg);
 }
 
 main {
-  max-width: 750px;
-  margin: auto;
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
 }
 
-h1 {
-  font-size: 48px;
-  margin-bottom: 5px;
+section {
+  display: none;
+  background: #fff;
+  border: 3px solid #333;
+  padding: 25px;
+  box-shadow: 6px 6px 0 #333;
+  margin-bottom: 30px;
 }
 
-.subtitle {
-  color: #999;
+section.active { display: block; }
+
+h2 {
+  font-size: 29px;
+  text-decoration: underline;
+  text-decoration-color: #ff9eae;
+  text-decoration-thickness: 5px;
+}
+
+h3 { margin-top: 28px; }
+
+p, li {
+  line-height: 1.7;
+  font-size: 16px;
 }
 
 .preview {
-  height: 220px;
-  border-radius: 15px;
-  margin: 25px 0;
-  background: rgb(255,0,0);
-  transition: background 0.1s;
-}
-
-.panel {
-  background: #20232b;
-  padding: 22px;
-  border-radius: 12px;
+  height: 180px;
+  border: 3px solid #333;
   margin: 18px 0;
+  background: red;
 }
 
-.slider {
+.note {
+  background: #fff0a8;
+  border: 2px dashed #333;
+  padding: 15px;
   margin: 20px 0;
+  transform: rotate(-.5deg);
 }
 
-.slider label {
+.pink-note { background: #ffdce7; }
+.blue-note { background: #d9efff; }
+.green-note { background: #d8f2d4; }
+
+.slider-box {
+  background: #f5f5f5;
+  border: 2px solid #333;
+  padding: 13px;
+  margin: 15px 0;
+}
+
+.slider-box label {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 10px;
+  font-weight: bold;
 }
 
 input[type=range] {
@@ -63,163 +127,555 @@ input[type=range] {
   cursor: pointer;
 }
 
-.red { accent-color: #ff4444; }
-.green { accent-color: #44dd77; }
-.blue { accent-color: #4488ff; }
-
-button {
+button.action {
+  background: #a9d9f5;
+  border: 2px solid #333;
   padding: 10px 15px;
-  margin: 5px;
-  border: none;
-  border-radius: 7px;
+  margin: 5px 3px;
+  font-family: inherit;
+  font-weight: bold;
   cursor: pointer;
-  background: #383d49;
-  color: white;
+  box-shadow: 3px 3px 0 #333;
 }
 
-button:hover {
-  background: #555d6c;
+button.action:active {
+  box-shadow: none;
+  transform: translate(3px,3px);
 }
 
-.hex {
-  font-size: 25px;
+.output {
+  background: #eee;
+  border: 2px solid #333;
+  padding: 15px;
+  font-family: monospace;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #f5f5f5;
+  border: 2px solid #333;
+  padding: 12px;
+  margin: 9px 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.answer:hover { background: #fff0a8; }
+.answer.correct { background: #bde9b5; }
+.answer.wrong { background: #ffc4c4; }
+
+.feedback {
+  background: #d9efff;
+  border: 2px solid #333;
+  padding: 12px;
+  margin-top: 15px;
   font-weight: bold;
 }
 
-h2 {
-  margin-top: 35px;
+.color-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-p {
-  line-height: 1.7;
-  color: #c4c6cc;
+.color-circle {
+  width: 105px;
+  height: 105px;
+  border: 3px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 3px black;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 3px solid #333;
+  background: #ffdc70;
+  font-size: 14px;
 }
 
 </style>
 </head>
 
 <body>
+
+<header>
+  <h1>COLOR LAB!</h1>
+  <p>🔴 🟡 🔵 A little experiment with digital colors!</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('intro',this)">Basics</button>
+  <button onclick="showSection('mixer',this)">Color Mixer</button>
+  <button onclick="showSection('challenge',this)">Challenge</button>
+  <button onclick="showSection('science',this)">The Science</button>
+  <button onclick="showSection('quiz',this)">Quiz</button>
+</nav>
+
 <main>
 
-<h1>COLOR LAB.</h1>
-<div class="subtitle">An interactive introduction to digital color.</div>
-
-<div class="preview" id="preview"></div>
-
-<div class="panel">
-
-<h2>COLOR MIXER</h2>
-
-<div class="slider">
-<label>RED <span id="rv">255</span></label>
-<input class="red" type="range" id="red" min="0" max="255" value="255">
-</div>
-
-<div class="slider">
-<label>GREEN <span id="gv">0</span></label>
-<input class="green" type="range" id="green" min="0" max="255" value="0">
-</div>
-
-<div class="slider">
-<label>BLUE <span id="bv">0</span></label>
-<input class="blue" type="range" id="blue" min="0" max="255" value="0">
-</div>
-
-<p>RGB: <strong id="rgb">255, 0, 0</strong></p>
-<p>HEX: <span class="hex" id="hex">#FF0000</span></p>
-
-<button onclick="preset(255,0,0)">Red</button>
-<button onclick="preset(0,255,0)">Green</button>
-<button onclick="preset(0,0,255)">Blue</button>
-<button onclick="preset(255,255,0)">Yellow</button>
-<button onclick="preset(255,255,255)">White</button>
-<button onclick="preset(0,0,0)">Black</button>
-<button onclick="preset(255,0,255)">Magenta</button>
-
-</div>
-
-<h2>HOW DOES RGB WORK?</h2>
-
-<div class="panel">
-<p>
-RGB stands for Red, Green, and Blue. These are the three
-colors of light used by most digital screens.
-</p>
+<section id="intro" class="active">
+<h2>1. Welcome to Color Lab!</h2>
 
 <p>
-Every color on your screen is created by combining different
-amounts of red, green, and blue light.
+Hi! Welcome to my little color experiment. Have you ever wondered
+how a computer screen makes all those different colors? I did,
+so I made this project to find out!
 </p>
 
+<h3>First things first: RGB</h3>
+
+<p>RGB stands for three colors:</p>
+
+<div class="color-grid">
+  <div class="color-circle" style="background:#ed5555">RED</div>
+  <div class="color-circle" style="background:#43b978">GREEN</div>
+  <div class="color-circle" style="background:#438ee8">BLUE</div>
+</div>
+
 <p>
-Each color channel has a value between 0 and 255.
-Zero means no light, while 255 means maximum intensity.
+These are the three colors of light that screens combine to
+make other colors.
+</p>
+
+<div class="note">
+  <b>Fun fact!</b>
+  <p>
+  Your phone and computer screen use tiny pixels. Each pixel
+  can display different amounts of red, green, and blue light.
+  </p>
+</div>
+
+<h3>What do the numbers mean?</h3>
+
+<p>
+Each color has a number from 0 to 255.
+0 means none of that color's light, and 255 means as much
+as possible.
+</p>
+
+<div class="note pink-note">
+  <b>Quick question:</b>
+  <p>What happens when red and green light are combined?</p>
+  <button class="answer" onclick="basicAnswer(true)">Yellow</button>
+  <button class="answer" onclick="basicAnswer(false)">Purple</button>
+  <button class="answer" onclick="basicAnswer(false)">Black</button>
+  <div id="basicFeedback"></div>
+</div>
+</section>
+
+<section id="mixer">
+<h2>2. The Color Mixer!</h2>
+
+<p>
+This is where you get to experiment. Move the sliders and see
+what happens when you mix different amounts of light.
+</p>
+
+<div class="preview" id="mainPreview"></div>
+
+<div class="slider-box">
+<label>🔴 Red <span id="redValue">255</span></label>
+<input type="range" id="red" min="0" max="255" value="255">
+</div>
+
+<div class="slider-box">
+<label>🟢 Green <span id="greenValue">0</span></label>
+<input type="range" id="green" min="0" max="255" value="0">
+</div>
+
+<div class="slider-box">
+<label>🔵 Blue <span id="blueValue">0</span></label>
+<input type="range" id="blue" min="0" max="255" value="0">
+</div>
+
+<div class="output">
+RGB: <span id="rgbOutput">255, 0, 0</span><br>
+HEX: <span id="hexOutput">#FF0000</span>
+</div>
+
+<h3>Try these colors!</h3>
+
+<button class="action" onclick="setColor(255,0,0)">Red</button>
+<button class="action" onclick="setColor(0,255,0)">Green</button>
+<button class="action" onclick="setColor(0,0,255)">Blue</button>
+<button class="action" onclick="setColor(255,255,0)">Yellow</button>
+<button class="action" onclick="setColor(255,0,255)">Magenta</button>
+<button class="action" onclick="setColor(0,255,255)">Cyan</button>
+<button class="action" onclick="setColor(255,255,255)">White</button>
+<button class="action" onclick="setColor(0,0,0)">Black</button>
+
+<h3>Things to try</h3>
+
+<div class="note">
+  <b>Experiment A:</b>
+  <p>Set all three sliders to 255. What color do you get?</p>
+</div>
+
+<div class="note pink-note">
+  <b>Experiment B:</b>
+  <p>Set red and blue to 255, but green to 0. What happens?</p>
+</div>
+
+<div class="note green-note">
+  <b>Experiment C:</b>
+  <p>Try to make your favorite color. Write down its RGB values!</p>
+</div>
+</section>
+
+<section id="challenge">
+<h2>3. The Mystery Color Challenge!</h2>
+
+<p>
+I picked a random color. Can you recreate it? Adjust the sliders
+until your color looks like the target.
+</p>
+
+<h3>🎯 Your mystery color</h3>
+<div class="preview" id="targetPreview"></div>
+
+<h3>🖌️ Your attempt</h3>
+<div class="preview" id="challengePreview"></div>
+
+<div class="slider-box">
+<label>🔴 Red <span id="challengeRedValue">0</span></label>
+<input type="range" id="challengeRed" min="0" max="255" value="0">
+</div>
+
+<div class="slider-box">
+<label>🟢 Green <span id="challengeGreenValue">0</span></label>
+<input type="range" id="challengeGreen" min="0" max="255" value="0">
+</div>
+
+<div class="slider-box">
+<label>🔵 Blue <span id="challengeBlueValue">0</span></label>
+<input type="range" id="challengeBlue" min="0" max="255" value="0">
+</div>
+
+<div class="output" id="challengeInfo">Your RGB: 0, 0, 0</div>
+
+<button class="action" onclick="checkColor()">Check my color!</button>
+<button class="action" onclick="newChallenge()">New mystery color</button>
+
+<div class="feedback" id="challengeFeedback">
+Ready? Let's see how close you can get!
+</div>
+
+<div class="note">
+  <b>How does this work?</b>
+  <p>
+  The computer compares your RGB values with the mystery
+  color. The smaller the difference, the better your match!
+  </p>
+</div>
+</section>
+
+<section id="science">
+<h2>4. A Little More Science...</h2>
+
+<p>
+So why does mixing light create different colors? Let's find out.
+</p>
+
+<h3>Additive color mixing</h3>
+
+<p>
+RGB is called an additive color system. That means you create
+colors by adding light together.
+</p>
+
+<div class="note pink-note">
+<b>Red + Green = Yellow</b>
+<p>Combining red and green light makes yellow.</p>
+</div>
+
+<div class="note blue-note">
+<b>Red + Blue = Magenta</b>
+<p>Combining red and blue light makes magenta.</p>
+</div>
+
+<div class="note green-note">
+<b>Green + Blue = Cyan</b>
+<p>Combining green and blue light makes cyan.</p>
+</div>
+
+<div class="note">
+<b>All three together = White!</b>
+<p>
+When red, green, and blue are all at maximum brightness,
+they create white light.
 </p>
 </div>
 
-<h2>EXPERIMENT</h2>
-
-<div class="panel">
-<p><strong>What happens when you mix colors?</strong></p>
+<h3>But what about paint?</h3>
 
 <p>
-Red + Green = Yellow<br>
-Red + Blue = Magenta<br>
-Green + Blue = Cyan<br>
-Red + Green + Blue = White
+Mixing paint is different from mixing light. Paint uses
+pigments that absorb some colors of light and reflect others.
+This is called subtractive color mixing.
 </p>
 
+<h3>What is a HEX code?</h3>
+
 <p>
-When all three values are zero, you get black.
-This is called additive color mixing.
+You might have noticed that the color mixer shows something
+like #FF0000. That's called a HEX code. It's another way to
+write a digital color.
 </p>
+
+<div class="output">
+#FF0000 = Red<br>
+#00FF00 = Green<br>
+#0000FF = Blue<br>
+#FFFFFF = White<br>
+#000000 = Black
 </div>
 
-<p style="text-align:center;color:#666">
-COLOR LAB. — LEARN BY EXPERIMENTING.
+<h3>Why does this matter?</h3>
+
+<p>
+Without RGB, your screen wouldn't be able to show all the
+different colors in photos, games, movies, and websites.
+It's a pretty cool system!
 </p>
+
+<div class="note pink-note">
+<b>Think about it:</b>
+<p>
+What would a screen look like if it could only display red,
+green, and blue, but couldn't mix them?
+</p>
+</div>
+</section>
+
+<section id="quiz">
+<h2>5. The Final Quiz!</h2>
+
+<p>
+Time to see what you learned. Answer all eight questions!
+</p>
+
+<div id="quizArea"></div>
+<div class="output" id="quizScore">Your score will appear here.</div>
+
+<button class="action" onclick="restartQuiz()">Try again</button>
+</section>
 
 </main>
 
+<footer>
+Made for COLOR LAB! · Keep experimenting! ✏️
+</footer>
+
 <script>
-const red = document.getElementById("red");
-const green = document.getElementById("green");
-const blue = document.getElementById("blue");
 
-function update() {
-  let r = Number(red.value);
-  let g = Number(green.value);
-  let b = Number(blue.value);
-
-  let color = `rgb(${r}, ${g}, ${b})`;
-
-  document.getElementById("preview").style.background = color;
-
-  document.getElementById("rv").textContent = r;
-  document.getElementById("gv").textContent = g;
-  document.getElementById("bv").textContent = b;
-
-  document.getElementById("rgb").textContent =
-    `${r}, ${g}, ${b}`;
-
-  document.getElementById("hex").textContent =
-    "#" + [r,g,b].map(x =>
-      x.toString(16).padStart(2,"0")
-    ).join("").toUpperCase();
+// Navigation
+function showSection(id,button) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
 }
 
-function preset(r,g,b) {
-  red.value = r;
-  green.value = g;
-  blue.value = b;
-  update();
+// Basic question
+function basicAnswer(correct) {
+  document.getElementById("basicFeedback").textContent =
+    correct ? "Correct! Red and green light make yellow! 🎉" :
+    "Not quite! Give it another try.";
 }
 
-red.addEventListener("input", update);
-green.addEventListener("input", update);
-blue.addEventListener("input", update);
+// Main mixer
+const main = {
+  r: document.getElementById("red"),
+  g: document.getElementById("green"),
+  b: document.getElementById("blue")
+};
 
-update();
+function updateColor() {
+  const r = +main.r.value;
+  const g = +main.g.value;
+  const b = +main.b.value;
+
+  document.getElementById("mainPreview").style.background =
+    `rgb(${r},${g},${b})`;
+
+  document.getElementById("redValue").textContent = r;
+  document.getElementById("greenValue").textContent = g;
+  document.getElementById("blueValue").textContent = b;
+
+  document.getElementById("rgbOutput").textContent = `${r}, ${g}, ${b}`;
+
+  document.getElementById("hexOutput").textContent =
+    "#" + [r,g,b].map(v => v.toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+
+function setColor(r,g,b) {
+  main.r.value = r;
+  main.g.value = g;
+  main.b.value = b;
+  updateColor();
+}
+
+Object.values(main).forEach(s => s.addEventListener("input",updateColor));
+
+// Challenge
+const challenge = {
+  r: document.getElementById("challengeRed"),
+  g: document.getElementById("challengeGreen"),
+  b: document.getElementById("challengeBlue")
+};
+
+let target = [100,150,200];
+
+function updateChallenge() {
+  const r = +challenge.r.value;
+  const g = +challenge.g.value;
+  const b = +challenge.b.value;
+
+  document.getElementById("challengePreview").style.background =
+    `rgb(${r},${g},${b})`;
+
+  document.getElementById("challengeRedValue").textContent = r;
+  document.getElementById("challengeGreenValue").textContent = g;
+  document.getElementById("challengeBlueValue").textContent = b;
+
+  document.getElementById("challengeInfo").textContent =
+    `Your RGB: ${r}, ${g}, ${b}`;
+}
+
+function newChallenge() {
+  target = [
+    Math.floor(Math.random()*256),
+    Math.floor(Math.random()*256),
+    Math.floor(Math.random()*256)
+  ];
+
+  document.getElementById("targetPreview").style.background =
+    `rgb(${target.join(",")})`;
+
+  challenge.r.value = 0;
+  challenge.g.value = 0;
+  challenge.b.value = 0;
+
+  updateChallenge();
+
+  document.getElementById("challengeFeedback").textContent =
+    "New mystery color! Try to match it.";
+}
+
+function checkColor() {
+  const current = [+challenge.r.value,+challenge.g.value,+challenge.b.value];
+
+  const difference = current.reduce(
+    (sum,value,i) => sum + Math.abs(value-target[i]),0
+  );
+
+  const feedback = document.getElementById("challengeFeedback");
+
+  if(difference === 0) {
+    feedback.textContent = "PERFECT MATCH!! You got it exactly right! 🏆";
+  } else if(difference <= 30) {
+    feedback.textContent = `WOW! You're incredibly close! Difference: ${difference}`;
+  } else if(difference <= 100) {
+    feedback.textContent = `Pretty close! Difference: ${difference}. Keep trying!`;
+  } else {
+    feedback.textContent = `Not quite! Difference: ${difference}. Keep experimenting!`;
+  }
+}
+
+Object.values(challenge).forEach(s => s.addEventListener("input",updateChallenge));
+
+// Quiz
+const questions = [
+  {q:"What does RGB stand for?",a:["Red, Green, Blue","Red, Gold, Black","Rose, Gray, Brown"],c:0},
+  {q:"What is the maximum RGB value?",a:["100","255","500"],c:1},
+  {q:"Red + Green light makes what?",a:["Purple","Yellow","Black"],c:1},
+  {q:"What happens when all RGB values are zero?",a:["White","Yellow","Black"],c:2},
+  {q:"What is a HEX code?",a:["A way to write digital colors","A type of screen","A brightness sensor"],c:0},
+  {q:"Red + Blue light makes what?",a:["Cyan","Magenta","Yellow"],c:1},
+  {q:"What kind of mixing is RGB?",a:["Additive","Subtractive","Mechanical"],c:0},
+  {q:"What happens when all RGB values are 255?",a:["Black","White","Gray"],c:1}
+];
+
+let answers = {};
+let submitted = false;
+
+function renderQuiz() {
+  const area = document.getElementById("quizArea");
+  area.innerHTML = "";
+
+  questions.forEach((q,index) => {
+    const block = document.createElement("div");
+    const heading = document.createElement("h3");
+    heading.textContent = `${index+1}. ${q.q}`;
+    block.appendChild(heading);
+
+    q.a.forEach((answer,i) => {
+      const button = document.createElement("button");
+      button.className = "answer";
+      button.textContent = answer;
+
+      if(submitted && i === q.c) button.classList.add("correct");
+      if(submitted && answers[index] === i && i !== q.c) button.classList.add("wrong");
+
+      button.onclick = () => {
+        if(submitted) return;
+        answers[index] = i;
+        renderQuiz();
+      };
+
+      block.appendChild(button);
+    });
+
+    area.appendChild(block);
+  });
+
+  const count = Object.keys(answers).length;
+  const scoreBox = document.getElementById("quizScore");
+
+  if(submitted) {
+    const score = questions.filter((q,i) => answers[i] === q.c).length;
+    scoreBox.textContent = `Your score: ${score}/8! ${
+      score === 8 ? "Perfect! You're a color expert!" :
+      score >= 5 ? "Great job! Keep learning!" :
+      "Keep practicing! You can do it!"
+    }`;
+  } else {
+    scoreBox.textContent = `${count}/8 questions answered.`;
+
+    if(count === 8) {
+      const button = document.createElement("button");
+      button.className = "action";
+      button.textContent = "Submit answers!";
+      button.onclick = () => {
+        submitted = true;
+        renderQuiz();
+      };
+      area.appendChild(button);
+    }
+  }
+}
+
+function restartQuiz() {
+  answers = {};
+  submitted = false;
+  renderQuiz();
+}
+
+// Start everything
+updateColor();
+updateChallenge();
+renderQuiz();
+
 </script>
 
 </body>
